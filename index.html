@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModuleKing — просмотр базы</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-6 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+</svg>
+
+<div class="lock" id="lock">
+  <form class="lock-card" id="unlock-form" autocomplete="off">
+    <div class="brand">
+      <div class="logo">MK</div>
+      <div>
+        <h1>ModuleKing</h1>
+        <p>Просмотр базы модулей и монтажей</p>
+      </div>
+    </div>
+    <p class="lock-hint">Данные зашифрованы. Введите пароль доступа, чтобы открыть справочник.</p>
+    <input id="password" type="password" placeholder="Пароль доступа" autocomplete="current-password" required>
+    <button id="unlock-btn" type="submit">Открыть</button>
+    <div class="lock-error" id="lock-error" hidden></div>
+    <div class="lock-foot">Только просмотр и поиск. Изменять данные на сайте нельзя.</div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">MK</div>
+      <div>
+        <h1>ModuleKing</h1>
+        <p>Просмотр базы</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-tab="modules">Модули <span class="num" id="count-modules"></span></button>
+      <button class="tab" data-tab="installs">Монтажи <span class="num" id="count-installs"></span></button>
+    </nav>
+    <div class="search">
+      <svg><use href="#i-search"></use></svg>
+      <input id="q" type="search" placeholder="Поиск по всему: DP32020, P3.91, объект…" autocomplete="off" spellcheck="false" aria-label="Поиск">
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <select id="filter-manufacturer" aria-label="Производитель"><option value="">Все производители</option></select>
+      <select id="filter-environment" aria-label="Тип">
+        <option value="">Все типы</option>
+        <option value="indoor">Indoor</option>
+        <option value="outdoor">Outdoor</option>
+      </select>
+      <span class="result-info" id="result-info"></span>
+    </div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Подробности">
+    <div class="modal-head">
+      <div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-sub"></p>
+      </div>
+      <button class="close" id="modal-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<noscript><p style="padding:40px;text-align:center">Для работы сайта нужен JavaScript.</p></noscript>
+<script src="viewer.js"></script>
+</body>
+</html>
